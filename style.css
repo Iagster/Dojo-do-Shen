@@ -1,0 +1,482 @@
+/* Reset leve + boas práticas */
+* { box-sizing: border-box; }
+html { font-size: 16px; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  line-height: 1.5;
+}
+
+/* Box model + organização */
+.container {
+  width: min(1100px, 92%);
+  margin: 0 auto;
+  padding: 1rem 0;
+}
+
+.site-header {
+  border-bottom: 2px solid #e6e6e6;
+  padding: 0.5rem 0;
+}
+
+.branding .site-title {
+  margin: 0;
+  font-size: 2rem; /* rem */
+}
+
+.branding .site-subtitle {
+  margin: 0.25rem 0 0;
+  color: #444;
+}
+
+/* Navegação */
+.site-nav {
+  margin-top: 0.75rem;
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;            /* (flex aqui já ajuda) */
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.nav-list a {
+  display: inline-block;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 0.75rem;
+  text-decoration: none;
+  color: #111;
+}
+
+.nav-list a:focus-visible {
+  outline: 3px solid #000;
+  outline-offset: 2px;
+}
+/* HERO */
+.hero {
+  min-height: 60vh;                 /* vh (pedido do enunciado) */
+  display: flex;
+  align-items: center;
+  border-bottom: 2px solid #e6e6e6;
+
+  /* Fundo simples e temático (sem imagens externas) */
+  background:
+    radial-gradient(900px 300px at 20% 20%, rgba(130, 80, 200, 0.20), transparent 60%),
+    radial-gradient(700px 250px at 80% 30%, rgba(0, 150, 200, 0.18), transparent 55%),
+    linear-gradient(180deg, #0b0b12, #111122);
+  color: #f3f3f7;
+}
+
+.hero-content {
+  padding: 2rem 0;                  /* padding (box model) */
+}
+
+.hero-tag {
+  margin: 0 0 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.hero-title {
+  margin: 0;
+  font-size: 2.2rem;                /* rem */
+  line-height: 1.1;
+}
+
+.hero-desc {
+  margin: 1rem 0 1.5rem;
+  max-width: 65ch;                  /* conforto de leitura */
+  color: rgba(243, 243, 247, 0.92);
+}
+
+.hero-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* Botões (box model + acessível) */
+.btn {
+  display: inline-block;
+  padding: 0.65rem 0.95rem;
+  border-radius: 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  text-decoration: none;
+  color: inherit;
+}
+
+.btn.primary {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.btn.ghost:hover,
+.btn.primary:hover {
+  transform: translateY(-1px);
+}
+
+.btn:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+/* Títulos de seção */
+.section-title {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.section-desc {
+  margin: 0.4rem 0 1.2rem;
+  color: #333;
+}
+
+/* Seção cards */
+.cards {
+  padding: 2rem 0;
+}
+
+/* Container flex (pedido do enunciado) */
+.cards-grid {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+
+/* CARD (versão 1: largura em px + height inicial) */
+.card {
+  width: 320px;          /* px (pedido: primeira versão) */
+  height: 420px;         /* altura inicial definida */
+  border: 1px solid #e6e6e6;
+  border-radius: 1rem;
+  overflow: hidden;      /* respeita bordas arredondadas */
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Imagem ocupa “topo” do card */
+.card-img {
+  width: 100%;
+  height: 170px;         /* altura fixa inicial */
+  object-fit: cover;
+  display: block;
+}
+
+/* Conteúdo do card */
+.card-body {
+  padding: 1rem;         /* padding (box model) */
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  flex: 1;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.card-text {
+  margin: 0;
+  color: #333;
+  flex: 1;               /* empurra botão para baixo */
+}
+
+/* Botão/link com aparência de botão */
+.card-btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0.65rem 0.9rem;
+  border-radius: 0.8rem;
+  border: 1px solid #ddd;
+  background: #f6f6f6;
+  color: #111;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.card-btn:hover {
+  filter: brightness(0.98);
+  transform: translateY(-1px);
+}
+
+.card-btn:focus-visible {
+  outline: 3px solid #000;
+  outline-offset: 3px;
+}
+
+/* Responsivo:
+   - telas pequenas: coluna
+   - telas médias/grandes: linha (flex já faz isso)
+*/
+@media (max-width: 720px) {
+  .cards-grid {
+    flex-direction: column;
+  }
+
+  .card {
+    width: 100%;
+    height: auto;        /* ajusta conforme conteúdo (pedido) */
+  }
+
+  .card-img {
+    height: 200px;
+  }
+}
+/* Conversão prática: 320px / 16 = 20rem */
+.card { width: 20rem; }
+/* ASIDE / BLOCO EXTRA */
+.extra {
+  padding: 2rem 0;
+  border-top: 2px solid #e6e6e6;
+  border-bottom: 2px solid #e6e6e6;
+  background: #fafafa;
+}
+
+/* Layout em flex (duas colunas no desktop) */
+.extra-layout {
+  display: flex;
+  gap: 1rem;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+
+/* Larguras em % (pedido do enunciado) */
+.extra-main {
+  width: 60%;
+  padding: 1rem;
+  border: 1px solid #e9e9e9;
+  border-radius: 1rem;
+  background: #fff;
+}
+
+.extra-box {
+  width: 40%;
+  padding: 1rem;
+  border: 1px solid #e9e9e9;
+  border-radius: 1rem;
+  background: #fff;
+}
+
+/* Lista */
+.bullets {
+  margin: 0.75rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.box-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.box-text {
+  margin: 0 0 1rem;
+  color: #333;
+}
+
+/* “Pílulas” de link */
+.links {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.pill {
+  display: inline-block;
+  padding: 0.45rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid #ddd;
+  background: #f6f6f6;
+  text-decoration: none;
+  color: #111;
+}
+
+.pill:focus-visible {
+  outline: 3px solid #000;
+  outline-offset: 3px;
+}
+
+/* Responsivo: empilha e usa 100% */
+@media (max-width: 720px) {
+  .extra-main,
+  .extra-box {
+    width: 100%;
+  }
+}
+/* FOOTER */
+.site-footer {
+  padding: 1.5rem 0;
+  background: #0b0b12;
+  color: #eaeaf0;
+}
+
+.footer-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.footer-text {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.footer-note {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #b9b9c8;
+}
+/* ==============================
+   TEMA ESCURO — AJUSTES DE FUNDO
+   ============================== */
+
+/* Fundo geral das seções */
+.cards,
+.extra {
+  background: #0f1020; /* tom escuro azulado */
+}
+
+/* Títulos e textos claros */
+.section-title,
+.section-desc,
+.card-title,
+.card-text,
+.box-title,
+.box-text,
+.bullets li {
+  color: #e8e8f2;
+}
+
+/* Cards */
+.card {
+  background: #14162b;          /* substitui branco */
+  border-color: #2a2d55;
+}
+
+/* Aside interno */
+.extra-main,
+.extra-box {
+  background: #14162b;
+  border-color: #2a2d55;
+}
+
+/* Textos secundários */
+.section-desc,
+.card-text,
+.box-text {
+  color: #cfd0e6;
+}
+
+/* Botões dos cards */
+.card-btn {
+  background: #1c1f3a;
+  border-color: #3a3f7a;
+  color: #e8e8f2;
+}
+
+.card-btn:hover {
+  background: #23265a;
+}
+
+/* Pills do aside */
+.pill {
+  background: #1c1f3a;
+  border-color: #3a3f7a;
+  color: #e8e8f2;
+}
+
+.pill:hover {
+  background: #23265a;
+}
+
+/* Links do menu continuam legíveis */
+.nav-list a {
+  background: #f2f2f2;
+}
+
+/* Ajuste fino no footer (mantém harmonia) */
+.site-footer {
+  background: #0a0b16;
+}
+/* ==============================
+   CABEÇALHO — TEMA SHEN
+   ============================== */
+
+.site-header {
+  background:
+    linear-gradient(180deg, #0b0b12, #111122);
+  border-bottom: 2px solid #2a2d55;
+}
+
+/* Título e subtítulo */
+.site-title {
+  color: #f2f2f8;
+}
+
+.site-subtitle {
+  color: #cfd0e6;
+}
+
+/* Navegação */
+.site-nav {
+  margin-top: 1rem;
+}
+
+.nav-list a {
+  background: #1c1f3a;
+  border-color: #3a3f7a;
+  color: #e8e8f2;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.nav-list a:hover {
+  background: #23265a;
+  transform: translateY(-1px);
+}
+
+/* Acessibilidade */
+.nav-list a:focus-visible {
+  outline: 3px solid #c9c9ff;
+  outline-offset: 3px;
+}
+/* ==============================
+   DIVISÓRIAS — PADRÃO SHEN
+   ============================== */
+
+/* Cor padrão das linhas */
+:root {
+  --divider-shen: #2a2d55;
+}
+
+/* Header */
+.site-header {
+  border-bottom: 2px solid var(--divider-shen);
+}
+
+/* Hero */
+.hero {
+  border-bottom: 2px solid var(--divider-shen);
+}
+
+/* Cards */
+.cards {
+  border-bottom: 2px solid var(--divider-shen);
+}
+
+/* Aside */
+.extra {
+  border-top: 2px solid var(--divider-shen);
+  border-bottom: 2px solid var(--divider-shen);
+}
+
+/* Footer (opcional, bem sutil) */
+.site-footer {
+  border-top: 1px solid var(--divider-shen);
+}

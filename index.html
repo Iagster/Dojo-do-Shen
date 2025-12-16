@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <title>Dojo do Shen</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="branding">
+        <h1 class="site-title">Shen</h1>
+        <p class="site-subtitle">O Olho do Crepúsculo</p>
+      </div>
+
+      <nav class="site-nav" aria-label="Navegação principal">
+        <ul class="nav-list">
+          <li><a href="#destaque">Destaque</a></li>
+          <li><a href="#cards">Conteúdos</a></li>
+          <li><a href="#extra">Curiosidades</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Nas próximas partes vamos preencher: main/hero, cards, aside e footer -->
+  <main id="conteudo">
+    <section id="destaque" class="hero" aria-labelledby="hero-title" aria-describedby="hero-desc">
+  <div class="container hero-content">
+    <p class="hero-tag" aria-hidden="true">Bem-Vindo ao Dojo do Shen</p>
+
+    <h2 id="hero-title" class="hero-title">Shen: O Olho do Crepúsculo</h2>
+
+    <p id="hero-desc" class="hero-desc">
+      Entre a ordem e o caos, Shen mantém a balança estável, protegendo aliados e punindo os injustos.
+      Explore habilidades, estilo de jogo e fatos rápidos do ninja azul.
+    </p>
+
+    <div class="hero-actions" role="group" aria-label="Ações do destaque">
+      <a class="btn primary" href="#cards">Ver cards</a>
+      <a class="btn ghost" href="#extra">Curiosidades</a>
+    </div>
+  </div>
+</section>
+
+    <section id="cards" class="cards" aria-labelledby="cards-title">
+  <div class="container">
+    <h2 id="cards-title" class="section-title">Conteúdos do Dojo</h2>
+    <p class="section-desc">
+      Três partes: filosofia, habilidades e estilo de jogo.
+    </p>
+
+    <div class="cards-grid" role="list" aria-label="Lista de cards temáticos do Shen">
+      <article class="card" role="listitem" aria-labelledby="card1-title">
+        <img
+          class="card-img"
+          src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Shen_0.jpg"
+          alt="Shen em posição de combate, com armadura ninja e energia roxa ao fundo."
+          width="800"
+          height="450"
+          loading="lazy"
+        />
+        <div class="card-body">
+          <h3 id="card1-title" class="card-title">Filosofia</h3>
+          <p class="card-text">
+            Shen age como juiz imparcial: proteger o que é essencial e cortar o excesso, sem se perder em emoção.
+          </p>
+          <a class="card-btn" href="#extra" aria-label="Ler curiosidades sobre o Shen">Ler curiosidades</a>
+        </div>
+      </article>
+
+      <article class="card" role="listitem" aria-labelledby="card2-title">
+        <img
+          class="card-img"
+          src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Shen_1.jpg"
+          alt="Shen com visual alternativo em arte splash, em cenário sombrio e detalhado."
+          width="800"
+          height="450"
+          loading="lazy"
+        />
+        <div class="card-body">
+          <h3 id="card2-title" class="card-title">Habilidades</h3>
+          <p class="card-text">
+            As habilidades do Shen são focadas em bloquear dano, protegendo não só ele, como seus aliados. Masterizar este campeão requer timing e leitura de mapa.
+          </p>
+          <button class="card-btn" type="button" aria-label="Abrir dicas rápidas do kit do Shen">
+            Ver Habilidades
+          </button>
+        </div>
+      </article>
+
+      <article class="card" role="listitem" aria-labelledby="card3-title">
+        <img
+          class="card-img"
+          src="https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Shen_2.jpg"
+          alt="Shen em outra skin, com destaque para a espada e energia luminosa."
+          width="800"
+          height="450"
+          loading="lazy"
+        />
+        <div class="card-body">
+          <h3 id="card3-title" class="card-title">Estilo de Jogo</h3>
+          <p class="card-text">
+            Sua habilidade ultimate é global, permitindo que ele proteja e teleporte até um aliado, criando pressão no mapa inteiro.
+          </p>
+          <a class="card-btn" href="#destaque" aria-label="Voltar para o destaque do portal">Voltar ao topo</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+    <aside id="extra" class="extra" aria-labelledby="extra-title">
+  <div class="container extra-layout">
+    <section class="extra-main" aria-describedby="extra-desc">
+      <h2 id="extra-title" class="section-title">Curiosidades e Recomendações</h2>
+      <p id="extra-desc" class="section-desc">
+        Um bloco rápido para complementar os cards:
+      </p>
+
+      <ul class="bullets">
+        <li><strong>Função:</strong> Tank.</li>
+        <li><strong>Ponto forte:</strong> Ultimate Global.</li>
+        <li><strong>Erro comum:</strong> ultar cedo/tarde demais. Ultar cedo pode fazer os inimigos recuarem, ultar tarde, pode custar a vida do seu aliado. Aprender o timing correto é uma arte por sí só.</li>
+      </ul>
+    </section>
+
+    <div class="extra-box" role="complementary" aria-label="Mini biografia do Shen">
+      <h3 class="box-title">Mini biografia</h3>
+      <p class="box-text">
+        Shen lidera a Ordem Kinkou, mantendo a harmonia entre o mundo material e o espiritual.
+        Shen é extremamente disciplinado, e sempre presa pela ordem.
+      </p>
+
+      <div class="links" aria-label="Links internos do portal">
+        <a class="pill" href="#destaque">Voltar ao destaque</a>
+        <a class="pill" href="#cards">Ver cards</a>
+      </div>
+    </div>
+  </div>
+</aside>
+
+  </main>
+
+  <footer class="site-footer">
+  <div class="container footer-content">
+    <p class="footer-text">
+      2025 Mini-Portal do Shen.
+    </p>
+
+    <p class="footer-note">
+      League of Legends e o personagem Shen são marcas registradas da Riot Games.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
